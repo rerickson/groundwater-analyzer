@@ -1,0 +1,17 @@
+.venv*/
+build/
+dist/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.conda-build/
+build_log.txt
+.venv/
+node_modules/
+out/
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+.claude/settings.local.json

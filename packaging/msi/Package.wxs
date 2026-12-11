@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GroundFlow Pro MSI (WiX Toolset v5.0.2 - MS-RL; v6+ adds a maintenance fee for revenue-generating use).
+  Build (done by packaging\build_with_conda.ps1):
+    wix build Package.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext
+              -d Version=0.1.0 -d SourceDir=..\..\dist\GroundFlowPro -o GroundFlowPro-0.1.0-x64.msi
+
+  Installs per user by default (no admin prompt). IT departments can install per machine:
+    msiexec /i GroundFlowPro-0.1.0-x64.msi ALLUSERS=1 /qn
+  Optional property: DESKTOPSHORTCUT=0 skips the desktop shortcut.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <!-- UpgradeCode must never change: it links all future versions so upgrades replace old ones. -->
+  <Package Name="GroundFlow Pro"
+           Manufacturer="GroundFlow Pro"
+           Version="$(Version)"
+           UpgradeCode="{12D3AF7B-79BF-4531-9065-869D5225038F}"
+           Scope="perUserOrMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="GroundFlow Pro groundwater analysis" Manufacturer="GroundFlow Pro" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of GroundFlow Pro is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Add/Remove Programs entry -->
+    <Icon Id="AppIcon" SourceFile="..\groundflow.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPCOMMENTS" Value="Cross sections, water-table maps, MODFLOW-compatible flow models and sensitivity analysis." />
+    <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
+
+    <!-- Installer look: minimal wizard (welcome + licence, progress, finish with "Launch" option) -->
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+    <WixVariable Id="WixUIBannerBmp" Value="banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="dialog.bmp" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch GroundFlow Pro" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <!-- Resolved after costing, when INSTALLFOLDER is known -->
+    <SetProperty Id="WixShellExecTarget" Value="[INSTALLFOLDER]GroundFlowPro.exe" After="CostFinalize" Sequence="ui" />
+    <CustomAction Id="LaunchApplication" DllEntry="WixShellExec" Impersonate="yes"
+                  BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" />
+    <UI>
+      <ui:WixUI Id="WixUI_Minimal" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchApplication"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" />
+    </UI>
+
+    <!-- Per-user: %LOCALAPPDATA%\Programs\GroundFlow Pro ; per-machine: C:\Program Files\GroundFlow Pro -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="GroundFlow Pro" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="GroundFlow Pro" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="GroundFlow Pro" Level="1">
+      <!-- Everything PyInstaller produced (GroundFlowPro.exe + _internal\...) -->
+      <Files Directory="INSTALLFOLDER" Include="$(SourceDir)\**" />
+
+      <Component Id="StartMenuShortcuts" Directory="AppMenuFolder">
+        <Shortcut Id="AppShortcut" Name="GroundFlow Pro" Description="Groundwater analysis"
+                  Target="[INSTALLFOLDER]GroundFlowPro.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <Shortcut Id="ExampleShortcut" Name="GroundFlow Pro - Example project" Description="Open the example project"
+                  Target="[INSTALLFOLDER]GroundFlowPro.exe" Arguments="gui &quot;[INSTALLFOLDER]_internal\examples\sample.gfp.json&quot;"
+                  WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\GroundFlow Pro" Name="StartMenuShortcuts" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Condition="DESKTOPSHORTCUT = &quot;1&quot;">
+        <Shortcut Id="DesktopAppShortcut" Name="GroundFlow Pro" Target="[INSTALLFOLDER]GroundFlowPro.exe"
+                  WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\GroundFlow Pro" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

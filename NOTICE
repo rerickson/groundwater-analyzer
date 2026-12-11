@@ -1,0 +1,11 @@
+GroundFlow Pro
+Copyright 2026 The GroundFlow Pro Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Windows installer bundles third-party open-source components, each under
+its own license. See THIRD_PARTY_NOTICES.md.
+
+The example dataset in examples/ is anonymized: well IDs, owners and place
+names are replaced and coordinates are shifted. It does not describe a real
+location and is provided for demonstration and testing only.

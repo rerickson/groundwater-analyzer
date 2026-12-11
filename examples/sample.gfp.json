@@ -1,0 +1,29 @@
+{
+  "workbook": "Sample_Wells.xlsx",
+  "section_ve": 10.0,
+  "section_panel_ft": 16500.0,
+  "water_table": {
+    "exclude": ["W03", "W23"],
+    "use_stream_points": false,
+    "variogram": "spherical",
+    "drift": true,
+    "cell_m": 100.0,
+    "buffer_km": 0.8,
+    "outlier_ft": 15.0,
+    "contour_interval_ft": 10.0
+  },
+  "model": {
+    "cell_m": 250.0,
+    "bounds": [101000, 124000, 1001500, 1012000],
+    "chd_edges": ["W", "E"],
+    "recharge_in_yr": 20.0,
+    "thickness_ft": 100.0,
+    "k_split": {"axis": "x", "value": 112000},
+    "rivers": [{"name": "Main River", "points": ["Main Riv2", "MainR"], "conductance": 40000.0, "bed_depth_ft": 5.0}],
+    "head_sd_ft": 12.0,
+    "k_prior_sd_ln": 1.0,
+    "cond_prior_sd_ln": 1.5,
+    "calibrate": true
+  },
+  "sensitivity": {"multiplier_lo": 0.5, "multiplier_hi": 1.5, "boundary_shift_ft": 10.0, "stage_shift_ft": 5.0, "zone_shift_m": 2000.0}
+}
