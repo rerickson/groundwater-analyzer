@@ -1,0 +1,64 @@
+name: release
+
+# Push a tag like v0.1.0 to build the Windows MSI and publish a GitHub Release with it attached.
+#   git tag v0.1.0 && git push origin v0.1.0
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build and release, e.g. v0.1.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows-msi:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Check tag matches the version in pyproject.toml
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path pyproject.toml -Pattern '^version\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+          if ("v$v" -ne $env:TAG) { throw "Tag $env:TAG does not match pyproject.toml version $v" }
+
+      - name: Build, test and package the MSI
+        shell: pwsh
+        run: ./packaging/build_with_conda.ps1
+
+      - name: Show build log
+        if: always()
+        shell: pwsh
+        run: if (Test-Path build_log.txt) { Get-Content build_log.txt -Tail 200 }
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $msi = Get-ChildItem dist/installer/*.msi | Select-Object -First 1
+          $notes = @"
+          ## Download
+          **Windows:** download ``$($msi.Name)`` below and double-click it. No admin rights needed.
+          The installer is not code-signed yet, so Windows SmartScreen may ask you to click *More info > Run anyway*.
+
+          **macOS / Linux / Python:** install from source, see the [README](https://github.com/${{ github.repository }}#quick-start-from-source).
+
+          Questions or problems? [Open an issue](https://github.com/${{ github.repository }}/issues/new/choose).
+
+          See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/$env:TAG/CHANGELOG.md) for what's new.
+          "@
+          gh release view $env:TAG 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG $msi.FullName --clobber
+          } else {
+            gh release create $env:TAG $msi.FullName --title "GroundFlow Pro $env:TAG" --notes $notes
+          }

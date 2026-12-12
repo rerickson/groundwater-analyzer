@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundFlow Pro — free groundwater modeling from a well spreadsheet</title>
+<meta name="description" content="Free, open-source groundwater software: turn an Excel workbook of well data into hydrogeologic cross sections, kriged water-table contour maps, a calibrated MODFLOW-compatible flow model, sensitivity analysis and MODFLOW 6 input files.">
+<meta name="keywords" content="groundwater model, hydrogeology software, MODFLOW 6, FloPy, kriging, water-table map, potentiometric surface, cross section, well log, aquifer, free, open source">
+<link rel="canonical" href="https://rerickson.github.io/groundwater-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GroundFlow Pro — free groundwater modeling from a well spreadsheet">
+<meta property="og:description" content="Cross sections, kriged water-table maps, a calibrated MODFLOW-compatible flow model and sensitivity analysis from one Excel workbook. Free and open source.">
+<meta property="og:url" content="https://rerickson.github.io/groundwater-analyzer/">
+<meta property="og:image" content="https://rerickson.github.io/groundwater-analyzer/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GroundFlow Pro",
+ "applicationCategory":"ScientificApplication","operatingSystem":"Windows, macOS, Linux",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "license":"https://www.apache.org/licenses/LICENSE-2.0",
+ "url":"https://rerickson.github.io/groundwater-analyzer/",
+ "downloadUrl":"https://github.com/rerickson/groundwater-analyzer/releases/latest",
+ "description":"Turns an Excel workbook of well data into hydrogeologic cross sections, kriged water-table maps, a calibrated MODFLOW-compatible groundwater flow model, sensitivity analysis and MODFLOW 6 input files."}
+</script>
+<style>
+  :root {
+    --ink: #13212b; --muted: #50606b; --line: #dbe3e8; --bg: #f7fafb; --card: #ffffff;
+    --accent: #1f6f9f; --accent-dark: #164f72; --water: #2a8fc7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--card); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 700; letter-spacing: .2px; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 26px; height: 26px; }
+  nav a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.15; margin: 0 0 16px; max-width: 820px; }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-dark); }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  .small { font-size: 14px; color: var(--muted); }
+  .shot { margin: 40px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 0 12px 30px rgba(19,33,43,.08); }
+  .shot img { display: block; width: 100%; height: auto; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 28px; margin: 0 0 8px; }
+  section p.sub { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .gallery { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .gallery figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .gallery img { display: block; width: 100%; height: auto; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  ol.steps { padding-left: 20px; margin: 0; }
+  ol.steps li { margin: 0 0 10px; }
+  pre { background: #0f1b23; color: #e4edf2; padding: 16px 18px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .note { background: #fff8e6; border: 1px solid #f0dca8; border-radius: 8px; padding: 14px 16px; color: #5b4a17; font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 640px) { nav a:not(.keep) { display: none; } .gallery { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20c4-3 7-3 10 0s6 3 10 0 6-3 6-3v9H3z" fill="#2a8fc7"/><path d="M3 14c4-3 7-3 10 0s6 3 10 0 6-3 6-3" fill="none" stroke="#1f6f9f" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.4" fill="#13212b"/><path d="M16 9.5V20" stroke="#13212b" stroke-width="2"/></svg>
+      GroundFlow Pro
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#start">Get started</a>
+      <a class="keep" href="https://github.com/rerickson/groundwater-analyzer">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Free groundwater modeling from a well spreadsheet</h1>
+    <p class="lead">GroundFlow Pro turns an Excel workbook of well data into hydrogeologic cross sections, a kriged water-table map, a calibrated MODFLOW-compatible flow model and a sensitivity analysis, in minutes instead of days. Free and open source.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/rerickson/groundwater-analyzer/releases/latest">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/rerickson/groundwater-analyzer">View source on GitHub</a>
+      <span class="small">Apache-2.0 · no account, no license key · your data stays on your computer</span>
+    </div>
+    <div class="shot"><img src="screenshots/water_table_tab.png" alt="GroundFlow Pro showing a kriged water-table contour map with flow arrows and flagged outlier wells" width="1600" height="1000"></div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>From well records to a reviewed model</h2>
+      <p class="sub">One workbook in; report-ready figures, a calibrated model and MODFLOW 6 files out. Every step shows its assumptions so a reviewer can follow it.</p>
+      <div class="grid">
+        <div class="card"><h3>Data checks</h3><p>Duplicate locations, reversed screen intervals, non-numeric water levels, mixed measurement dates, K outliers, and wells that don't fit the regional trend.</p></div>
+        <div class="card"><h3>Cross sections</h3><p>Lithology, screens, water levels and K along each section line, at a fixed vertical exaggeration in stacked panels at one scale.</p></div>
+        <div class="card"><h3>Water-table maps</h3><p>Universal kriging with leave-one-out cross-validation, outlier flags, flow arrows, and wells coloured by measurement period.</p></div>
+        <div class="card"><h3>Calibrated flow model</h3><p>A MODFLOW-compatible 2D finite-difference model with rivers, recharge and K zones, calibrated to heads and measured K, with a full water budget.</p></div>
+        <div class="card"><h3>Sensitivity analysis</h3><p>Tornado chart, composite scaled sensitivity, and a check for the K–recharge trade-off reviewers always ask about.</p></div>
+        <div class="card"><h3>Export</h3><p>PDF report, PNG figures, <code>results.json</code>, and MODFLOW 6 input files (via FloPy) for independent runs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">All shown with the anonymized sample dataset that ships with the app.</p>
+      <div class="gallery">
+        <figure><img src="screenshots/cross_sections_tab.png" alt="Hydrogeologic cross section with lithology, well screens and water table" loading="lazy" width="1600" height="1000"><figcaption>Cross sections at 10× vertical exaggeration</figcaption></figure>
+        <figure><img src="screenshots/water_table_tab.png" alt="Kriged water-table contour map" loading="lazy" width="1600" height="1000"><figcaption>Kriged water-table contours with outlier flags</figcaption></figure>
+        <figure><img src="screenshots/flow_model_tab.png" alt="Calibrated flow model heads and residuals" loading="lazy" width="1600" height="1000"><figcaption>Calibrated flow model, residuals and water budget</figcaption></figure>
+        <figure><img src="screenshots/sensitivity_tab.png" alt="Sensitivity tornado chart" loading="lazy" width="1600" height="1000"><figcaption>Sensitivity analysis</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="who">
+    <div class="wrap">
+      <h2>Who it's for</h2>
+      <div class="grid">
+        <div class="card"><h3>Consultants</h3><p>Screening-level figures and a first-pass model without a full modeling suite: a free alternative to GMS, Groundwater Vistas or Surfer + Strater for routine work.</p></div>
+        <div class="card"><h3>Water districts</h3><p>Wellhead-protection, drawdown and water-supply questions answered in-house.</p></div>
+        <div class="card"><h3>Teachers and students</h3><p>Transparent, scriptable Python for learning kriging, finite-difference flow, calibration and sensitivity.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <h2>Get started</h2>
+      <ol class="steps">
+        <li><a href="https://github.com/rerickson/groundwater-analyzer/releases/latest"><strong>Download the Windows installer</strong></a> (<code>.msi</code>) and double-click it. No admin rights needed.</li>
+        <li>Open the <strong>Example project</strong> shortcut from the Start menu, or <strong>File ▸ Open Workbook</strong> with your own data (see the <a href="https://github.com/rerickson/groundwater-analyzer/blob/main/docs/INPUT_TEMPLATE.md">input template</a>).</li>
+        <li><strong>Run ▸ Run All (F5)</strong>, review the data checks and settings, then <strong>File ▸ Export Results</strong>.</li>
+      </ol>
+      <p class="small">The installer isn't code-signed yet, so Windows SmartScreen may ask you to click <em>More info ▸ Run anyway</em> the first time.</p>
+      <p>On macOS, Linux, or as a Python library:</p>
+<pre><code>git clone https://github.com/rerickson/groundwater-analyzer
+cd groundwater-analyzer
+pip install -e ".[app]"
+groundflow gui examples/sample.gfp.json</code></pre>
+      <div class="note">Screening-level tool. Results depend on the stated assumptions and must be reviewed by a qualified hydrogeologist. Provided "as is", without warranty.</div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions or problems?</h2>
+      <p class="sub">Please <a href="https://github.com/rerickson/groundwater-analyzer/issues/new/choose">open an issue on GitHub</a>, whether it's a question, a result that looks wrong, a workbook that won't load, or a feature idea. No question is too small. Remove owner names and exact well locations before attaching data, because issues are public.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/rerickson/groundwater-analyzer/issues/new/choose">Open an issue</a>
+        <a class="btn ghost" href="https://github.com/rerickson/groundwater-analyzer/blob/main/CONTRIBUTING.md">Contribute</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    GroundFlow Pro is open source under the <a href="https://github.com/rerickson/groundwater-analyzer/blob/main/LICENSE">Apache License 2.0</a>.
+    Built on NumPy, SciPy, PyKrige, Matplotlib, FloPy and Qt for Python (<a href="https://github.com/rerickson/groundwater-analyzer/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>).
+    MODFLOW is developed by the U.S. Geological Survey; GroundFlow Pro is not affiliated with the USGS.
+  </div>
+</footer>
+</body>
+</html>

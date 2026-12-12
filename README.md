@@ -1,9 +1,19 @@
-# GroundFlow Pro (v0.1.0, early release)
+# GroundFlow Pro — free groundwater modeling from a well spreadsheet
 
+[![CI](https://github.com/rerickson/groundwater-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/rerickson/groundwater-analyzer/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/rerickson/groundwater-analyzer?include_prereleases)](https://github.com/rerickson/groundwater-analyzer/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Free, open-source desktop and web tool that turns a well-data workbook into hydrogeologic deliverables:
+**GroundFlow Pro** is a free, open-source Windows desktop app (with a Python library, CLI and local web version) that turns an Excel workbook of well data into hydrogeologic deliverables: **hydrogeologic cross sections**, a **kriged water-table contour map**, a **calibrated MODFLOW-compatible groundwater flow model**, **sensitivity analysis**, and **MODFLOW 6 input files**, in minutes instead of days.
 
+**[⬇ Download the Windows installer](https://github.com/rerickson/groundwater-analyzer/releases/latest)** · [Website](https://rerickson.github.io/groundwater-analyzer/) · [Input template](docs/INPUT_TEMPLATE.md) · [Ask a question or report a problem](https://github.com/rerickson/groundwater-analyzer/issues/new/choose)
+
+### Who it's for
+- **Hydrogeologists and small consultancies** who need screening-level figures and a first-pass model without a full modeling suite: a free alternative to GMS, Groundwater Vistas or Surfer + Strater for routine work.
+- **Water districts and small utilities** answering wellhead-protection, drawdown and water-supply questions.
+- **Teachers and students** learning kriging, finite-difference groundwater flow, calibration and sensitivity with transparent, scriptable code.
+
+### What it does
 - **Data checks**: duplicate locations, reversed screen intervals, non-numeric water levels, mixed measurement dates, K outliers, and wells to review against the regional trend
 - **Cross sections** at a fixed vertical exaggeration (≤10×), in stacked panels at one scale
 - **Water-table contours** using universal kriging with leave-one-out cross-validation and outlier flags
@@ -20,6 +30,15 @@ Free, open-source desktop and web tool that turns a well-data workbook into hydr
 | ![Cross sections](docs/screenshots/cross_sections_tab.png) | ![Water table](docs/screenshots/water_table_tab.png) |
 | **Flow model** | **Sensitivity** |
 | ![Flow model](docs/screenshots/flow_model_tab.png) | ![Sensitivity](docs/screenshots/sensitivity_tab.png) |
+
+## Install
+
+**Windows:** download `GroundFlowPro-<version>-x64.msi` from the [latest release](https://github.com/rerickson/groundwater-analyzer/releases/latest) and double-click it. No admin rights needed. The installer isn't code-signed yet, so Windows SmartScreen may ask you to click *More info ▸ Run anyway* the first time.
+
+**macOS, Linux and Python users:** install from source (below). The core library, CLI, desktop app and web version run anywhere Python 3.10+ and Qt run.
+
+## Questions or problems?
+**Please [open an issue](https://github.com/rerickson/groundwater-analyzer/issues/new/choose)**, whether it's a question about using the tool, a result that looks wrong, a workbook that won't load, or an idea for a feature. Questions are welcome; no issue is too small. If you attach data, remove or anonymize owner names and exact well locations first, because issues are public.
 
 ## Quick start (from source)
 
@@ -82,7 +101,8 @@ web/                   React + TypeScript + Vite UI and Windows launchers
 tests/                 pytest suite
 packaging/             PyInstaller spec, Windows build script, WiX MSI (msi/), Inno Setup alternative
 examples/              anonymized sample workbook + project file
-docs/                  ARCHITECTURE.md, INPUT_TEMPLATE.md, screenshots
+docs/                  ARCHITECTURE.md, INPUT_TEMPLATE.md, screenshots, social-preview.png
+site/                  project website (GitHub Pages)
 ```
 
 ## Known limitations (POC)
@@ -91,11 +111,17 @@ docs/                  ARCHITECTURE.md, INPUT_TEMPLATE.md, screenshots
 - MODFLOW 6 files are exported but not run in-app (bundling and running `mf6.exe` is the next step).
 - Not yet built in: auto-update, macOS build, code signing.
 
+## Citing
+If you use GroundFlow Pro in a report, paper or course, please cite it. GitHub's **Cite this repository** button (from [CITATION.cff](CITATION.cff)) gives APA and BibTeX formats.
+
 ## Contributing
 Bug reports, sample datasets (with permission to share) and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md).
 
+## Keywords
+groundwater model · hydrogeology software · MODFLOW 6 · FloPy · kriging · water-table map · potentiometric surface · cross section · well log · aquifer · hydraulic conductivity · model calibration · sensitivity analysis · free · open source
+
 ## Support
-GroundFlow Pro is free to use, modify and redistribute, including for commercial work. Community help is through GitHub issues and discussions, on a best-effort basis. Paid support, training or custom features may be available on request: open an issue titled "Support inquiry".
+GroundFlow Pro is free to use, modify and redistribute, including for commercial work. For questions and problems, [open an issue](https://github.com/rerickson/groundwater-analyzer/issues/new/choose); help is best-effort. Paid support, training or custom features may be available on request: open an issue titled "Support inquiry".
 
 ## License
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party components and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,6 +1,9 @@
 # Contributing to GroundFlow Pro
 
-Thanks for your interest! Bug reports, feature ideas, sample datasets and pull requests are all welcome.
+Thanks for your interest! Questions, bug reports, feature ideas, sample datasets and pull requests are all welcome.
+
+## Asking a question
+Open an issue and pick **Question**. Nothing is too basic to ask.
 
 ## Reporting a bug
 Open an issue with:

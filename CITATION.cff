@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "GroundFlow Pro: groundwater modeling from a well spreadsheet"
+abstract: >-
+  GroundFlow Pro turns an Excel workbook of well data into hydrogeologic cross
+  sections, a kriged water-table contour map, a calibrated MODFLOW-compatible
+  two-dimensional steady-state groundwater flow model, a sensitivity analysis,
+  and MODFLOW 6 input files. It includes a desktop application, a command-line
+  interface, a Python library and a local web version.
+authors:
+  - name: "The GroundFlow Pro Authors"
+version: "0.1.0"
+date-released: "2026-12-11"
+license: Apache-2.0
+repository-code: "https://github.com/rerickson/groundwater-analyzer"
+url: "https://rerickson.github.io/groundwater-analyzer/"
+keywords:
+  - groundwater
+  - hydrogeology
+  - MODFLOW
+  - kriging
+  - water table
+  - cross section
+  - groundwater flow model
+  - sensitivity analysis

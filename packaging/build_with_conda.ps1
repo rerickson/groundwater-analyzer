@@ -34,7 +34,10 @@ Write-Host ""
 $ok = $false
 try {
   Step 1 "Locating conda"
-  $conda = @("$env:USERPROFILE\miniconda3\Scripts\conda.exe", "$env:USERPROFILE\anaconda3\Scripts\conda.exe",
+  # $env:CONDA is set on GitHub Actions Windows runners (C:\Miniconda)
+  $conda = @("$env:CONDA\Scripts\conda.exe",
+             "$env:USERPROFILE\miniconda3\Scripts\conda.exe", "$env:USERPROFILE\anaconda3\Scripts\conda.exe",
+             "$env:USERPROFILE\miniforge3\Scripts\conda.exe", "$env:ProgramData\miniforge3\Scripts\conda.exe",
              "$env:ProgramData\miniconda3\Scripts\conda.exe", "$env:ProgramData\anaconda3\Scripts\conda.exe") |
            Where-Object { Test-Path $_ } | Select-Object -First 1
   if (-not $conda) { throw "conda.exe not found. Install Miniconda (https://docs.conda.io) and run again." }
@@ -84,6 +87,7 @@ try {
     if (Get-Command dotnet -ErrorAction SilentlyContinue) { $hasSdk = [bool]((& dotnet --list-sdks 2>$null) -match '^\d') }
     Log "dotnet SDK present: $hasSdk"
     if (-not $hasSdk) {
+      if ($env:CI) { throw "MSI step needs the .NET SDK, which is not installed on this runner" }
       Write-Host ""
       $ans = Read-Host "        The MSI builder needs the free .NET 8 SDK (one-time, ~200 MB). Install it now? [Y/N]"
       if ($ans -notmatch '^[Yy]') { throw "MSI step skipped: .NET SDK not installed" }
@@ -123,7 +127,10 @@ if ($ok) {
   Write-Host ("  BUILD SUCCEEDED in {0:N0} min" -f $timer.Elapsed.TotalMinutes) -ForegroundColor Green
   Write-Host "  Installer: $msi"
   Write-Host "  Share that one .msi file; users double-click it to install (no admin rights needed)."
-  Start-Process explorer.exe "/select,`"$msi`""
+  if (-not $env:CI) { Start-Process explorer.exe "/select,`"$msi`"" }
 }
 Write-Host ""
+if ($env:CI) {   # unattended (GitHub Actions): no prompt, report failure through the exit code
+  if ($ok) { exit 0 } else { exit 1 }
+}
 Read-Host "  Press Enter to close" | Out-Null
