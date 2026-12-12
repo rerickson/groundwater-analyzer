@@ -1,7 +1,7 @@
 name: pages
 
 # Publishes site/ (plus the screenshots and social preview from docs/) to GitHub Pages.
-# Pages is free for public repositories; this workflow skips itself while the repo is private.
+# Pages is enabled with Settings > Pages > Source: GitHub Actions.
 on:
   push:
     branches: [main]
@@ -19,7 +19,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
